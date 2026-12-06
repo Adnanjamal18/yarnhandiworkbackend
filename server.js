@@ -20,7 +20,7 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'changeme123';
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-crochet-secret-key-change-in-production';
 
 const corsOrigins = process.env.CORS_ORIGIN && process.env.CORS_ORIGIN !== '*'
-  ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim())
+  ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim().replace(/\/+$/, ''))
   : '*';
 
 app.use(cors({ origin: corsOrigins }));
